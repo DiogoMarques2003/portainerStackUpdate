@@ -1,6 +1,5 @@
 import argparse
 import os
-import time
 from utils.helpers import init_config, delete_unused_images
 from core.portainer import Portainer
 from core.read_config_file import ReadConfigFile
@@ -62,9 +61,6 @@ def main():
                     logger.log(f'Portainer instance [{name}]({host}) updated successfully.')
                 else:
                     logger.log(f'An error occurred while updating Portainer instance [{name}]({host}).', level='ERROR')
-
-                # Delay to make sure the update is applied
-                time.sleep(10)
 
             # Get portainer environments
             environments = portainer.get_environments()
