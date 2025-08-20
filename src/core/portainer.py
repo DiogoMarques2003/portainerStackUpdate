@@ -1,3 +1,4 @@
+import time
 import requests
 import urllib3
 from errors.portainer_error import PortainerError
@@ -46,7 +47,10 @@ class Portainer:
 
             response.raise_for_status()
 
-            return not response.json().get('UpdateAvailable', False)
+            # Delay to make sure the portainer is already restarted and updated
+            time.sleep(20)
+
+            return not self.check_if_portainer_needs_update()
         except requests.exceptions.RequestException as e:
             raise PortainerError(f'Failed to update Portainer: {e}')
         except ValueError:

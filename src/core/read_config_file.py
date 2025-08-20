@@ -47,6 +47,10 @@ class ReadConfigFile:
             if not config.get('instances') or not isinstance(config.get('instances'), list):
                 raise ReadConfigFileError('No instances found in the configuration file.')
             
+            for instance in config.get('instances'):
+                if not isinstance(instance.get('ignoreStacks'), list):
+                    instance['ignoreStacks'] = []
+            
             logging_config = config.get('logging', {})
             logger = self._init_logger(logging_config)
 
